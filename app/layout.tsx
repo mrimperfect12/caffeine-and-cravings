@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -9,19 +9,35 @@ import { JsonLd } from "@/components/json-ld";
 import { organizationSchema, restaurantSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
-const display = Playfair_Display({
-  subsets: ["latin"],
+const display = localFont({
+  src: [
+    {
+      path: "./fonts/playfair-display-latin-variable.woff2",
+      weight: "400 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/playfair-display-latin-variable-italic.woff2",
+      weight: "400 900",
+      style: "italic",
+    },
+  ],
   display: "swap",
   variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const sans = Manrope({
-  subsets: ["latin"],
+const sans = localFont({
+  src: [
+    {
+      path: "./fonts/manrope-latin-variable.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+  ],
   display: "swap",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  fallback: ["system-ui", "Segoe UI", "sans-serif"],
 });
 
 export const metadata: Metadata = {
