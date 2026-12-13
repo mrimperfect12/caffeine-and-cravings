@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --header-h: 76px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-espresso font-sans antialiased;
+    background-image: radial-gradient(
+        1200px 600px at 90% -10%,
+        rgba(183, 123, 72, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(900px 500px at -10% 20%, rgba(217, 195, 165, 0.45), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: #b77b48;
+    color: #f5ebdd;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-medium tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b77b48;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-label text-caramel;
+  }
+
+  .glass-dark {
+    background: linear-gradient(
+      150deg,
+      rgba(73, 48, 36, 0.72) 0%,
+      rgba(33, 24, 19, 0.56) 100%
+    );
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(245, 235, 221, 0.14);
+  }
+
+  .glass-light {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 253, 248, 0.76) 0%,
+      rgba(245, 235, 221, 0.52) 100%
+    );
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+
+  .card-lift {
+    @apply transition duration-500 ease-silk hover:-translate-y-1.5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans text-sm font-semibold tracking-wide transition duration-300 ease-silk;
+    padding: 0.92rem 1.6rem;
+  }
+
+  .btn-primary {
+    @apply btn bg-caramel text-espresso shadow-soft hover:bg-beige hover:shadow-lift;
+  }
+
+  .btn-dark {
+    @apply btn bg-espresso text-cream shadow-soft hover:bg-mocha hover:shadow-lift;
+  }
+
+  .btn-glass {
+    @apply btn glass-dark text-cream hover:border-caramel/60 hover:bg-espresso/80;
+  }
+
+  .btn-outline {
+    @apply btn border border-espresso/20 bg-transparent text-espresso hover:border-espresso/50 hover:bg-espresso hover:text-cream;
+  }
+
+  .link-quiet {
+    @apply font-sans text-sm font-medium text-espresso/70 underline decoration-caramel/40 decoration-1 underline-offset-4 transition hover:text-espresso hover:decoration-caramel;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .prose-local {
+    @apply text-[1.02rem] leading-[1.75] text-espresso/75;
+  }
+
+  .prose-local h2 {
+    @apply mt-12 mb-4 text-3xl text-espresso sm:text-4xl;
+  }
+
+  .prose-local h3 {
+    @apply mt-8 mb-3 text-xl text-espresso sm:text-2xl;
+  }
+
+  .prose-local p {
+    @apply mb-5;
+  }
+
+  .prose-local strong {
+    @apply font-semibold text-espresso;
+  }
+
+  .prose-local a {
+    @apply text-mocha underline decoration-caramel/50 underline-offset-4 transition hover:text-caramel;
+  }
+
+  .prose-local ul {
+    @apply mb-5 space-y-2 pl-5;
+  }
+
+  .prose-local li {
+    @apply list-disc marker:text-caramel;
+  }
+}
